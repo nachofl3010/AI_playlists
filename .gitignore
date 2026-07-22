@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Spotify OAuth token cache — contains a real access token
+.spotify_cache
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# OS
+.DS_Store

@@ -111,7 +111,7 @@ def guardar_en_spotify(playlist_json):
 
         if not track_uris:
             st.error("No se encontraron canciones válidas en Spotify.")
-            return None
+            return None, not_found
 
         # Crear Playlist
         playlist = sp.user_playlist_create(
@@ -156,7 +156,11 @@ if 'datos' in st.session_state and st.session_state['datos']:
     st.table(data['songs'])
     
     if st.button("🚀 Guardar en Spotify"):
-        url = guardar_en_spotify(data)
+        url, not_found = guardar_en_spotify(data)
         if url:
             st.balloons()
             st.markdown(f"### [Abrir en Spotify]({url})")
+        if not_found:
+            st.warning(f"No se encontraron en Spotify ({len(not_found)}):")
+            for cancion in not_found:
+                st.write(f"- {cancion}")
